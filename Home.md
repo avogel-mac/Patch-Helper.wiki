@@ -4,5 +4,9 @@ Welcome to Patch Helper Wiki
 # Overview
 
 - [About the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script)
+- * [Goal of the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script#goal-of-the-script)
+- * [Function of the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script#function-of-the-script)
 - [Configuration](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies)
+- * [Preparation](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies#preparation)
+- * [Patch Policies](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies#patch-policies)
 - [MDM: JAMPF PRO](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration)
