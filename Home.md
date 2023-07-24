@@ -3,5 +3,6 @@ Welcome to Patch Helper Wiki
 
 # Overview
 
+- [About the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script)
 - [Configuration](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies)
 - [MDM: JAMPF PRO](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration)
