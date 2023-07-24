@@ -13,3 +13,4 @@ After adding the desired titles in Patch Management, you can create Smart Groups
 After the desired smart groups have been created, you can start creating the desired policies. 
 
 # Patch Policies
+
