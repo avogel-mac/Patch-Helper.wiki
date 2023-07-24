@@ -3,5 +3,5 @@ Welcome to Patch Helper Wiki
 
 # Overview
 
-- [Configuration](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration)
+- [Configuration](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies)
 - [MDM: JAMPF PRO](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration)
