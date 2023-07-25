@@ -11,21 +11,10 @@ Unfortunately, all these options do not offer a consistent approach when patchin
 The script "Patch Helper" is designed to inform the user about available updates for the device by displaying a message that lists the applications to be updated.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 # Function of the script
 
 As soon as the script starts, it will first check, using the API user, which policies are available for the device.
+Please check what permission the API user needs. [Api User and privilege set](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies#api-user-and-privilege-set) 
 
 ![Bildschirmfoto 2023-07-25 um 14 21 05](https://github.com/avogel-mac/Patch-Helper/assets/55537498/5608448f-2101-4e73-ba75-20ad1bf9d29a)
 
@@ -71,10 +60,10 @@ If not every policy sends the inventory, the policies will be executed faster.
 
 # Creating the "Patch Helper" Policies
 
-In meinem Fall, habe ich zwei Policies mit dem gleichen Skript erstellt:
+In my case, I created two policies with the same script:
 
-- 1 . Die erste, die Regelmäßig in dem vom Administrator definiertem Intervall gestartet wird 
-- 2 . Die zwei, wird vom dem LaunchDaemon gestartet, wenn der User verschoben hat. 
+- 1 . The first one, which is started regularly at the interval defined by the administrator. 
+- 2 . The second, is started by the LaunchDaemon when the user has moved. 
 
 ![Bildschirmfoto 2023-07-25 um 17 06 35](https://github.com/avogel-mac/Patch-Helper/assets/55537498/ad604556-16b4-490c-98cd-9af7d8ce06e1)
 
