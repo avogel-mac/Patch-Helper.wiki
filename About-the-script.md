@@ -13,6 +13,16 @@ The script "Patch Helper" is designed to inform the user about available updates
 
 
 
+
+
+
+
+
+
+
+
+
+
 # Function of the script
 
 As soon as the script starts, it will first check, using the API user, which policies are available for the device.
