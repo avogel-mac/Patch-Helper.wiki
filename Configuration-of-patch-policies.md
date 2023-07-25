@@ -12,6 +12,21 @@ After adding the desired titles in Patch Management, you can create Smart Groups
 
 After the desired smart groups have been created, you can start creating the desired policies. 
 
+
+## API User and Privilege Set
+
+When the script is executed, it first reads out the policies that are stopped on the script. See also:
+[Function of the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script#function-of-the-script)
+
+In order to do this, we need an API user. 
+This user needs the following permissions in Jamf Pro
+
+- Computers `read`
+- Policies `read`
+
+
+
+
 # Patch Policies
 
 Create your policies as you like. To have a better overview, which policies are offered in the Self Service and which are only used to update a MacBook, I have set a category "Patch Management" in this category only the policies are executed, which are only meant for patching. However, this is not necessary and only serves for my overview. 
