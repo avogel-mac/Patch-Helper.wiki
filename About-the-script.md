@@ -16,22 +16,22 @@ The script "Patch Helper" is designed to inform the user about available updates
 As soon as the script starts, it will first check, using the API user, which policies are available for the device.
 Please check what permission the API user needs. [Api User and privilege set](https://github.com/avogel-mac/Patch-Helper/wiki/Configuration-of-patch-policies#api-user-and-privilege-set) 
 
-![Bildschirmfoto 2023-07-25 um 14 21 05](https://github.com/avogel-mac/Patch-Helper/assets/55537498/5608448f-2101-4e73-ba75-20ad1bf9d29a)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255897462-5608448f-2101-4e73-ba75-20ad1bf9d29a.png?raw=true)
 
-![Bildschirmfoto 2023-07-25 um 14 22 28](https://github.com/avogel-mac/Patch-Helper/assets/55537498/895c42bc-cca8-43db-aacf-c85bf1839793)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255897532-895c42bc-cca8-43db-aacf-c85bf1839793.png?raw=true)
 
 
 After the script has pulled the list of which policies are available for the device, it separates the policies that are available with the custom trigger `patch_app_updates` and writes the ID'S of each policy into an array. 
 
 
-![Bildschirmfoto 2023-07-25 um 16 25 55](https://github.com/avogel-mac/Patch-Helper/assets/55537498/d014f7a1-67c5-4561-9ba2-8d7780b55978)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255932964-d014f7a1-67c5-4561-9ba2-8d7780b55978.png?raw=true)
 
 In addition, the number of times `patch_app_updates` occurs is also counted. 
 If no policies with the trigger `patch_app_updates` occur, the script is terminated and the user does not notice anything. 
 
 Otherwise it is important for the user to specify in the message whether a policy is called "1 Update" or "2 Updates".
 
-![Bildschirmfoto 2023-07-25 um 16 35 35](https://github.com/avogel-mac/Patch-Helper/assets/55537498/5f1133e9-cefd-48bb-8dc7-8af4d3ffaac2)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255935502-5f1133e9-cefd-48bb-8dc7-8af4d3ffaac2.png?raw=true)
 
 Once the script starts, the script waits for the user's action whether to install it now or postpone the update. 
 The script waits for a time defined by the administrator.
@@ -47,7 +47,7 @@ This executes the policy that is only started by the LaunchDaemon.
 So that the user is also informed how often the script is started, the variable is read and translated in the Script:
 
 
-![Bildschirmfoto 2023-07-25 um 16 47 24](https://github.com/avogel-mac/Patch-Helper/assets/55537498/7ab55ecc-98ac-4cd4-a117-fec7577c1e01)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255939089-7ab55ecc-98ac-4cd4-a117-fec7577c1e01.png?raw=true)
 
 Once the user has installed the updates, the LaunchDaemon is terminated and deleted from the client. 
 The user will be informed about the pending updates again when the Policy Patch Helper is started. 
@@ -65,8 +65,7 @@ In my case, I created two policies with the same script:
 - 1 . The first one, which is started regularly at the interval defined by the administrator. 
 - 2 . The second, is started by the LaunchDaemon when the user has moved. 
 
-![Bildschirmfoto 2023-07-25 um 17 06 35](https://github.com/avogel-mac/Patch-Helper/assets/55537498/ad604556-16b4-490c-98cd-9af7d8ce06e1)
-
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255945031-ad604556-16b4-490c-98cd-9af7d8ce06e1.png?raw=true)
 
 The first policy is created so that it is 
 
@@ -75,7 +74,7 @@ The first policy is created so that it is
 
 So that the user is not notified daily that there is only one update, I have set the "Client-Side Limitation" so that the policy starts only on certain days and only during working hours. 
 
-![Bildschirmfoto 2023-07-25 um 17 16 03](https://github.com/avogel-mac/Patch-Helper/assets/55537498/1d77c99c-49a8-4de5-9721-138deee7b04f)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255948088-1d77c99c-49a8-4de5-9721-138deee7b04f.png?raw=true)
 
 
 The second policy is set so that it is
@@ -84,7 +83,7 @@ The second policy is set so that it is
 - and the Execution Frequency is set to `Ongoing`. 
 
 
-![Bildschirmfoto 2023-07-25 um 17 20 26](https://github.com/avogel-mac/Patch-Helper/assets/55537498/dc828696-c93c-45b6-aa9b-1c3ddb7ed0b9)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255950819-dc828696-c93c-45b6-aa9b-1c3ddb7ed0b9.png?raw=true)
 
 
 
