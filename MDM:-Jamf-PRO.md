@@ -3,7 +3,7 @@
 It is recommended to test the script before using the variable 4 `debugMode` to set the value to `true`.
 
 
-![Bildschirmfoto 2023-07-24 um 15 35 40](https://github.com/avogel-mac/Patch-Helper/assets/55537498/e75b712d-4dbb-477b-935f-858d3704b22a)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255606047-e75b712d-4dbb-477b-935f-858d3704b22a.png?raw=true)
 
 In dem Skript sind in vielen der Variablen Standardwerte gesetzt. 
 
