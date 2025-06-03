@@ -1,25 +1,54 @@
-[Follow Jamf's instructions](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Scripts.html) to upload the Patch_Helper.sh script.
+# Policy Settings
 
-It is recommended to test the script before using the variable 4 `debugMode` to set the value to `true`.
+[Follow Jamf's instructions](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Scripts.html) to upload the `Patch_Helper.sh` script.
 
+I recommend initially running the policy with `debugMode` set to `true` or `verbose`.  
+When `debugMode` is enabled, **no** `jamf_api_client` or `jamf_api_secret` is required. Instead, placeholders defined within the script will be used, allowing you to test whether all UI elements are displayed correctly.
 
-![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255606047-e75b712d-4dbb-477b-935f-858d3704b22a.png?raw=true)
+By setting `debugMode` to `verbose`, the SwiftDialog window becomes resizable, enabling you to find the layout size that works best for your environment.  
+You can then define these window dimensions in the configuration profile, so the dialog appears consistently across all devices.
 
-In dem Skript sind in vielen der Variablen Standardwerte gesetzt. 
+You will configure the script within a Jamf Pro policy and set the following values using script parameters:
 
-- Variable 4  = `debugMode` _true(default) | false)_ If the value is false, no policies are executed, only those that are pending for the device are displayed.
+![Policy Configuration](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/Bildschirmfoto%202025-06-03%20um%2015.35.55.png?raw=true)
 
-- Variable 5  = `BannerImage` _Image displayed above_ a default, is defined in the script.
+- **Parameter 4** = `jamf_api_client`  
+  The API user you previously created
 
-- Variable 6  = `InfoboxIcon` _Image displayed on the left side and as overlay icon is_ a default, defined in the script.
+- **Parameter 5** = `jamf_api_secret`  
+  The corresponding secret key
 
-- Variable 7  = `StartInterval` _3600 (default) Value in seconds_ How often the script should restart.. 
+- **Parameter 6** = `debugMode` (`true` [default] | `false` | `verbose`)  
+  If set to `true` or `verbose`, the script will not require any API credentials and will instead run only the predefined placeholder policies.
 
-- Variable 8  = `UpdateDeferral_Value` _4 (default)_ How many times the user may move the message until this is forced. 
+> Note: The Jamf Pro URL is automatically detected on the device.
 
-- Variable 9  = `TimePromtUser` _300 (default) Value in seconds_ How long the script waits for the user's feedback..
+---
 
-- Variable 10 = `jamfpro_url` _URL to your Jamf Pro https://yoururl.jamfcloud.com_
+# Configuration Profiles for the Script
 
-- Variable 11 = `encodedCredentials` _Credentials in BASE64 Encrypted_ 
+Additional settings for the script can be managed through a configuration profile.  
+You can choose between the following two JSON templates when creating your configuration profile:
 
+### 1. `PatchHelper_Settings_with_pre-filled_text.json`
+- This version includes **predefined values and localized text**.
+- Text elements are selectable via dropdown and can be customized after selection.
+
+### 2. `PatchHelper_Settings.json`
+- This version includes predefined structure and values, but **only English text** is provided by default.
+- You will need to create your own text entries in other languages if needed.
+
+Please make sure that all placeholders defined with `%%` in the script are replaced with valid values through the configuration.
+
+Here is a sample excerpt from a configuration profile based on the `PatchHelper_Settings_with_pre-filled_text.json` template:
+
+![Configuration Profile Sample](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/Bildschirmfoto%202025-06-03%20um%2015.47.12.png?raw=true)
+
+---
+
+To display a matching icon for each application in the SwiftDialog window, a separate JSON file named `icon_service.json` is used.  
+This file is also deployed to the devices via a configuration profile:
+
+![Icon Service Profile](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/Bildschirmfoto%202025-06-03%20um%2015.47.30.png?raw=true)
+
+The script will use this JSON to locate and display the appropriate icon for each application.
