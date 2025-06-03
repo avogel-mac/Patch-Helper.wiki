@@ -18,20 +18,27 @@ Please check what permission the API user needs. [Api User and privilege set](ht
 
 ![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255897462-5608448f-2101-4e73-ba75-20ad1bf9d29a.png?raw=true)
 
-![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255897532-895c42bc-cca8-43db-aacf-c85bf1839793.png?raw=true)
+![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/read_policies.png?raw=true)
 
 
 After the script has pulled the list of which policies are available for the device, it separates the policies that are available with the custom trigger `patch_app_updates` and writes the ID'S of each policy into an array. 
 
-
-![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255932964-d014f7a1-67c5-4561-9ba2-8d7780b55978.png?raw=true)
-
 In addition, the number of times `patch_app_updates` occurs is also counted. 
 If no policies with the trigger `patch_app_updates` occur, the script is terminated and the user does not notice anything. 
 
-Otherwise it is important for the user to specify in the message whether a policy is called "1 Update" or "2 Updates".
 
-![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255935502-5f1133e9-cefd-48bb-8dc7-8af4d3ffaac2.png?raw=true)
+Based on the Bundle ID defined in the configuration profile `icon_service.json`, the system checks whether the application is currently running.
+
+- If the application is **not running**, the policy is executed silently in the background, and the user is not notified.
+
+![Application Check](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/Bildschirmfoto%202025-06-03%20um%2015.22.52.png?raw=true)
+
+- If the application **is running**, or the Bundle ID is set to `"None"`, the application is added to the JSON file for processing steps.  
+In this case, the user will be guided through the update process via SwiftDialog.
+
+This procedure is applied to each detected application individually.  
+If **all policies** are executed in the background (i.e., no user interaction is required), an inventory update is performed at the end without user notification, and the SwiftDialog window is not shown.
+
 
 Once the script starts, the script waits for the user's action whether to install it now or postpone the update. 
 The script waits for a time defined by the administrator.
@@ -43,11 +50,6 @@ If the script is postponed, a LaunchDaemon will be created that will restart the
 
 When the LaunchDaemon is started, it executes the command `/usr/local/jamf/bin/jamf policy -event update`. 
 This executes the policy that is only started by the LaunchDaemon.
-
-So that the user is also informed how often the script is started, the variable is read and translated in the Script:
-
-
-![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255939089-7ab55ecc-98ac-4cd4-a117-fec7577c1e01.png?raw=true)
 
 Once the user has installed the updates, the LaunchDaemon is terminated and deleted from the client. 
 The user will be informed about the pending updates again when the Policy Patch Helper is started. 
@@ -77,18 +79,12 @@ So that the user is not notified daily that there is only one update, I have set
 ![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255948088-1d77c99c-49a8-4de5-9721-138deee7b04f.png?raw=true)
 
 
-The second policy is set so that it is
+The second policy is configured as follows:
 
-- is triggered via the "Custom" trigger `update` 
-- and the Execution Frequency is set to `Ongoing`. 
+- It is triggered using the **Custom** trigger `update`.  
+	The trigger name can also be set via the profile and configured using the `DaemonEventTrigger` key.
+
+- The **Execution Frequency** is set to `Ongoing`.
 
 
 ![](https://github.com/avogel-mac/Patch-Helper/blob/main/Pictures/255950819-dc828696-c93c-45b6-aa9b-1c3ddb7ed0b9.png?raw=true)
-
-
-
-
-
-
-
-
