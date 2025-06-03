@@ -18,13 +18,14 @@ After the desired smart groups have been created, you can start creating the des
 When the script is executed, it first reads out the policies that are stopped on the script. See also:
 [Function of the script](https://github.com/avogel-mac/Patch-Helper/wiki/About-the-script#function-of-the-script)
 
-In order to do this, we need an API user. 
+In order to do this, we need an API roles and clients. 
+To create an API role and client in Jamf Pro, please follow the official documentation provided by Jamf:
+
+[Jamf Pro Documentation – API Roles and Clients](https://learn.jamf.com/en-US/bundle/jamf-pro-documentation-current/page/API_Roles_and_Clients.html)
+
 This user needs the following permissions in Jamf Pro
 
 - Computers `read`
-- Policies `read`
-
-
 
 
 # Patch Policies
@@ -60,3 +61,4 @@ If you have created your policies desired policies, it might look like this:
 
 As I said, it can look like this, but it doesn't have to. Of course, you can also assign the same custom trigger to the policy you use in Self Service.
 
+	
